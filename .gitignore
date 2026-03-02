@@ -1,0 +1,33 @@
+# Sensitive configuration
+openclaw.json
+openclaw.json.backup
+openclaw.json.bak*
+
+# Logs and temporary files
+logs/
+*.log
+*.tar.gz
+update-check.json
+
+# Runtime state
+devices/
+telegram/
+completions/
+cron/
+identity/
+canvas/
+
+# Workspace (agent-specific, can be large)
+workspace/
+
+# Python virtual environment
+router/.venv/
+router/__pycache__/
+*.pyc
+
+# Claude memory (may contain sensitive data)
+.claude/
+memory/
+
+# Agent directories (may contain sensitive prompts)
+agents/

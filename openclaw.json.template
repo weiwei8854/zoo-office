@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.14",
+    "lastTouchedAt": "2026-02-23T04:33:28.646Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-02-23T04:04:09.225Z",
+    "lastRunVersion": "2026.2.14",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "google:default": {
+        "provider": "google",
+        "mode": "api_key"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "google/gemini-3-flash-preview"
+      },
+      "models": {
+        "google/gemini-3-flash-preview": {}
+      },
+      "workspace": "/Users/weiwei/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    },
+    "list": [
+      {
+        "id": "main"
+      },
+      {
+        "id": "squirrel",
+        "name": "squirrel",
+        "workspace": "/Users/weiwei/.openclaw/workspace/squirrel",
+        "agentDir": "/Users/weiwei/.openclaw/agents/squirrel/agent",
+        "model": "google/gemini-3-flash-preview"
+      },
+      {
+        "id": "raccoon",
+        "name": "raccoon",
+        "workspace": "/Users/weiwei/.openclaw/workspace/raccoon",
+        "agentDir": "/Users/weiwei/.openclaw/agents/raccoon/agent",
+        "model": "openai-proxy/claude-opus-4-6"
+      },
+      {
+        "id": "sloth",
+        "name": "sloth",
+        "workspace": "/Users/weiwei/.openclaw/workspace/sloth",
+        "agentDir": "/Users/weiwei/.openclaw/agents/sloth/agent",
+        "model": "openai-proxy/claude-sonnet-4-5-20250929"
+      },
+      {
+        "id": "capybara",
+        "name": "capybara",
+        "workspace": "/Users/weiwei/.openclaw/workspace/capybara",
+        "agentDir": "/Users/weiwei/.openclaw/agents/capybara/agent",
+        "model": "openai-proxy/claude-sonnet-4-5-20250929"
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "squirrel",
+      "match": {
+        "channel": "telegram",
+        "accountId": "squirrel"
+      }
+    },
+    {
+      "agentId": "raccoon",
+      "match": {
+        "channel": "telegram",
+        "accountId": "raccoon"
+      }
+    },
+    {
+      "agentId": "sloth",
+      "match": {
+        "channel": "telegram",
+        "accountId": "sloth"
+      }
+    },
+    {
+      "agentId": "capybara",
+      "match": {
+        "channel": "telegram",
+        "accountId": "capybara"
+      }
+    }
+  ],
+  "models": {
+    "providers": {
+      "openai-proxy": {
+        "baseUrl": "YOUR_PROXY_URL",
+        "apiKey": "YOUR_API_KEY",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "claude-opus-4-6",
+            "name": "Claude Opus 4.6",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "claude-sonnet-4-5-20250929",
+            "name": "Claude Sonnet 4.5",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "streamMode": "partial",
+      "accounts": {
+        "squirrel": {
+          "name": "松鼠",
+          "dmPolicy": "open",
+          "botToken": "YOUR_BOT_TOKEN_1",
+          "allowFrom": ["*"],
+          "groupPolicy": "allowlist",
+          "streamMode": "partial"
+        },
+        "raccoon": {
+          "name": "小浣熊",
+          "dmPolicy": "open",
+          "botToken": "YOUR_BOT_TOKEN_2",
+          "allowFrom": ["*"],
+          "groupPolicy": "allowlist",
+          "streamMode": "partial"
+        },
+        "sloth": {
+          "name": "树懒",
+          "dmPolicy": "open",
+          "botToken": "YOUR_BOT_TOKEN_3",
+          "allowFrom": ["*"],
+          "groupPolicy": "allowlist",
+          "streamMode": "partial"
+        },
+        "capybara": {
+          "name": "卡皮巴拉",
+          "dmPolicy": "open",
+          "botToken": "YOUR_BOT_TOKEN_4",
+          "allowFrom": ["*"],
+          "groupPolicy": "allowlist",
+          "streamMode": "partial"
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "YOUR_GATEWAY_TOKEN"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "calendar.add",
+        "contacts.add",
+        "reminders.add"
+      ]
+    }
+  },
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": false
+      },
+      "telegram-router": {
+        "enabled": true
+      }
+    }
+  }
+}

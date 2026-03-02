@@ -1,0 +1,10 @@
+{
+  "id": "telegram-router",
+  "name": "Telegram Router",
+  "description": "Routes Telegram messages between agents via @mention",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
